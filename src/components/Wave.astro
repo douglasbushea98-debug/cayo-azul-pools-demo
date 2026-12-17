@@ -1,0 +1,10 @@
+---
+// Water divider. Colors come from utility classes: bg = section above, text = section below.
+const { class: cls } = Astro.props as { class: string };
+---
+<div class:list={['overflow-hidden', cls]} aria-hidden="true">
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none" class="-mb-px block h-10 w-full sm:h-[70px]" fill="currentColor">
+    <path opacity=".45" d="M0 34C120 4 240 4 360 30s240 26 360 0 240-26 360 0 240 26 360 0v40H0z" />
+    <path d="M0 52c90-24 180-24 270-4s180 20 270 0 180-20 270 0 180 20 270 0 180-20 360 4v22H0z" />
+  </svg>
+</div>

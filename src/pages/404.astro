@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Layout lang="en" title="Page not found | Cayo Azul Pool Co. (Demo)" description="This page does not exist. Demo website for a fictional business." skip="Skip to content">
+  <main id="main" class="wrap py-24">
+    <h1 class="text-5xl">Nobody’s swimming here</h1>
+    <p class="mt-4 text-lg">That page doesn’t exist.</p>
+    <a href={root} class="btn btn-coral mt-6">Back to the home page</a>
+    <div lang="es" class="mt-14 border-t-2 border-grout pt-10">
+      <p class="text-lg">Esta página no existe.</p>
+      <a href={root + 'es/'} class="btn btn-ink mt-6">Volver al inicio</a>
+    </div>
+  </main>
+</Layout>

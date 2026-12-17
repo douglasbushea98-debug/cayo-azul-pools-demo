@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+@import '@fontsource/righteous/400.css';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --font-display: 'Righteous', 'Trebuchet MS', sans-serif;
+  --font-sans: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --color-ink: #04343d;
+  --color-coral: #ff7a63;
+  --color-coral-deep: #b23420;
+  --color-sun: #ffc861;
+  --color-sand: #fbefdb;
+  --color-grout: #e6cfa8;
+  --color-aqua: #c9f3ee;
+
+  /* The page is a pool: each section sits deeper than the one before. */
+  --color-d1: #d5f5f1;
+  --color-d2: #a3e7e2;
+  --color-d3: #55cdcb;
+  --color-d4: #08717b;
+  --color-d5: #075a65;
+  --color-d6: #064a55;
+  --color-d7: #04343d;
+  --color-d8: #03242b;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    --focus: var(--color-ink);
+    @apply bg-sand font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  h1,
+  h2 {
+    @apply font-display;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  /* Sections below the waterline use light focus rings. */
+  .deep {
+    --focus: var(--color-sun);
+  }
+  .shallow {
+    --focus: var(--color-ink);
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  /* Deco double-line button */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-center font-bold;
+    transition: background-color 0.15s;
+  }
+  .btn-coral {
+    @apply bg-coral text-ink;
+    box-shadow: inset 0 0 0 3px var(--color-coral), inset 0 0 0 4px rgb(4 52 61 / 0.45);
+  }
+  .btn-coral:hover {
+    background-color: #ff927e;
+  }
+  .btn-ink {
+    @apply bg-ink text-white;
+    box-shadow: inset 0 0 0 3px var(--color-ink), inset 0 0 0 4px rgb(255 255 255 / 0.5);
+  }
+  .btn-ink:hover {
+    background-color: var(--color-d5);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .field {
+    @apply block min-h-12 w-full rounded-md border-2 border-ink/60 bg-white px-3 py-2.5 text-base text-ink;
+  }
+  .field:focus-visible {
+    outline-offset: 1px;
+  }
+
+  /* Before/after: --pos is updated from src/scripts/site.ts */
+  .compare {
+    --pos: 50%;
+  }
+  .compare-after {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .compare-line {
+    left: var(--pos);
+  }
+  .compare input {
+    touch-action: pan-y;
+  }
+  .compare:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] > summary .faq-mark {
+    transform: rotate(45deg);
+  }
+
+  .drift {
+    animation: drift 9s ease-in-out infinite alternate;
+  }
+  .drift-slow {
+    animation: drift 14s ease-in-out infinite alternate-reverse;
+  }
+  .bob {
+    animation: bob 5s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    to {
+      transform: translateX(36px);
+    }
+  }
+  @keyframes bob {
+    to {
+      transform: translateY(7px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .drift,
+    .drift-slow,
+    .bob {
+      animation: none;
+    }
+    * {
+      transition: none !important;
+    }
+  }
+}

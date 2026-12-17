@@ -1,0 +1,96 @@
+---
+// One before/after illustration. Both states share the same geometry so they line up in the slider.
+import type { SceneKind } from '../i18n/content';
+const { kind, clean = false } = Astro.props as { kind: SceneKind; clean?: boolean };
+const id = `${kind}-${clean ? 'c' : 'd'}`;
+const pool = 'M96 206c0-92 84-134 176-116 60 12 76 34 132 26 70-10 120 34 112 106-8 78-88 110-168 96-50-9-78-6-128 6C142 342 96 286 96 206z';
+const blobs = [[170, 170, 34, 18], [300, 150, 44, 16], [420, 190, 40, 24], [220, 270, 52, 20], [370, 262, 30, 14], [470, 250, 26, 16], [150, 232, 20, 12], [320, 210, 24, 12]];
+const frond = 'M0 0C28-44 92-56 142 6 104-22 46-22 0 0z';
+const leaves = [[130, 268, 20], [190, 300, -35], [262, 262, 60], [330, 330, 10], [402, 280, -20], [456, 318, 45], [520, 352, 5], [96, 340, 70], [236, 358, 15], [380, 366, -50], [300, 290, 30]];
+const crust = [[0, 12], [42, 20], [80, 10], [122, 24], [170, 14], [214, 22], [262, 12], [300, 26], [350, 14], [396, 20], [440, 10], [486, 24], [530, 14], [570, 20]];
+const cols = Array.from({ length: 13 }, (_, i) => i);
+---
+<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" class="block h-full w-full" aria-hidden="true">
+  <defs>
+    <pattern id={`ca-${id}`} width="90" height="64" patternUnits="userSpaceOnUse">
+      <path d="M0 16q22-18 45 0t45 0M0 48q22 16 45 0t45 0M22 8q-12 26 4 46M68 10q14 22-2 44" fill="none" stroke="#fff" stroke-width="2.5" opacity=".5" />
+    </pattern>
+    <pattern id={`pv-${id}`} width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="#f7e4c4" /><path d="M0 0h100v100H0zM50 0v50M0 50h100M25 50v50M75 50v50" fill="none" stroke="#e3c898" stroke-width="3" /></pattern>
+  </defs>
+
+  {kind === 'algae' && (
+    <g>
+      <rect width="600" height="400" fill={`url(#pv-${id})`} />
+      <path d={pool} fill="none" stroke="#fffaf0" stroke-width="34" /><path d={pool} fill="none" stroke="#d9bd8a" stroke-width="3" />
+      <path d={pool} fill={clean ? '#2cc4c4' : '#6f8430'} stroke={clean ? '#0b8d98' : '#4a5c20'} stroke-width="9" />
+      {clean ? (
+        <g>
+          <path d="M130 206c0-70 70-100 140-84 60 13 80 30 136 24 54-6 84 22 78 72-6 56-70 76-138 64-50-9-80-6-124 4-56 12-92-26-92-80z" fill="#16adb2" opacity=".55" />
+          <path d={pool} fill={`url(#ca-${id})`} />
+          <g fill="none" stroke="#fff" stroke-width="5" opacity=".8"><path d="M112 168q40 26 36 80M130 138q52 40 46 132" /></g>
+          <circle cx="330" cy="212" r="14" fill="#08717b" /><path d="M322 212h16M330 204v16" stroke="#d5f5f1" stroke-width="3" />
+        </g>
+      ) : (
+        <g>
+          {blobs.map(([x, y, rx, ry], i) => <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={i % 2 ? '#4f6420' : '#92a544'} opacity=".8" />)}
+          <path d="M140 200q60-22 110 6t120-8 110 10M180 310q60-20 120-6" fill="none" stroke="#b3bf5e" stroke-width="5" opacity=".6" />
+        </g>
+      )}
+      <g fill="none" stroke="#8fa3a6" stroke-width="8" stroke-linecap="round"><path d="M486 122l44-34M508 150l44-34" /></g>
+      <g transform="translate(40 392)" fill="#17756d"><path d={frond} transform="rotate(-62)" /><path d={frond} transform="rotate(-24)" /><path d={frond} transform="rotate(-100) scale(.9)" /></g>
+    </g>
+  )}
+
+  {kind === 'tile' && (
+    <g>
+      <rect width="600" height="92" fill="#f7e4c4" /><rect y="76" width="600" height="20" fill="#e3c898" /><path d="M150 0v92M300 0v92M450 0v92" stroke="#e3c898" stroke-width="3" />
+      <rect y="96" width="600" height="152" fill={clean ? '#eafaf7' : '#c9bfa4'} />
+      {cols.map((c) => [0, 1, 2].map((r) => {
+        const x = c * 50 - 24, y = 100 + r * 49, alt = (c + r) % 2 === 0;
+        return (
+          <g>
+            <rect x={x} y={y} width="46" height="45" fill={clean ? (alt ? '#0b8d98' : '#2cc4c4') : (alt ? '#58807c' : '#86a59c')} />
+            {alt && <path d={`M${x + 23} ${y + 7}l16 15.5-16 15.5-16-15.500z`} fill={clean ? '#ffc861' : '#b3a67a'} />}
+            {clean && <path d={`M${x + 6} ${y + 14}v-8h12`} fill="none" stroke="#fff" stroke-width="3" opacity=".8" />}
+          </g>
+        );
+      }))}
+      <rect y="244" width="600" height="156" fill={clean ? '#2cc4c4' : '#7aa79d'} />
+      {clean ? (
+        <g><rect y="244" width="600" height="156" fill={`url(#ca-${id})`} /><path d="M0 246q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#fff" stroke-width="5" /></g>
+      ) : (
+        <g>
+          <path d="M0 206q50-10 100 2t110-4 120 6 110-6 160 4v30q-80 10-160 2t-130 4-140-4-170 2z" fill="#6b4a25" opacity=".72" />
+          {crust.map(([x, h]) => <path d={`M${x} 206q6-${h * 2} 18-${h * 2}t24 ${h * 2}z`} fill="#f6f1e4" opacity=".88" />)}
+          <path d="M0 300q80-14 160 0t160 0 160 0 120 0M0 350q80-14 160 0t160 0 160 0 120 0" fill="none" stroke="#a9c4b4" stroke-width="5" opacity=".6" />
+        </g>
+      )}
+    </g>
+  )}
+
+  {kind === 'storm' && (
+    <g>
+      <rect width="600" height="400" fill="#ffdcc0" /><circle cx="450" cy="120" r="62" fill="#ff8a70" />
+      <path d="M0 196v-46q30-26 60 0 30-26 60 0 30-26 60 0 30-26 60 0 30-26 60 0 30-26 60 0 30-26 60 0 30-26 60 0 30-26 60 0 30-26 60 0v46z" fill="#17756d" />
+      <path d="M92 60c-10 50-8 90 4 138h14c-12-50-14-90-6-138z" fill="#8a5a3c" />
+      <g transform="translate(98 62) scale(.62)" fill="#0f5f5a">{[-8, -44, 30].map((r) => <path d={frond} transform={`rotate(${r})`} />)}{[-8, -44, 30].map((r) => <path d={frond} transform={`scale(-1 1) rotate(${r})`} />)}</g>
+      <rect y="194" width="600" height="206" fill="#f7e4c4" />
+      <path d="M128 216h344l108 170H20z" fill="#fffaf0" />
+      <path d="M142 228h316l92 146H50z" fill={clean ? '#2cc4c4' : '#93a596'} />
+      <path d="M142 228h316l8 13H134z" fill={clean ? '#0b8d98' : '#6d8076'} />
+      {clean ? (
+        <g>
+          <path d="M142 228h316l92 146H50z" fill={`url(#ca-${id})`} />
+          <ellipse cx="360" cy="306" rx="46" ry="17" fill="none" stroke="#fff" stroke-width="17" /><ellipse cx="360" cy="306" rx="46" ry="17" fill="none" stroke="#ff7a63" stroke-width="17" stroke-dasharray="27 27" />
+        </g>
+      ) : (
+        <g>
+          <path d="M120 280q60-14 120 0t120 0 120 0M80 340q70-16 140 0t140 0 140 0" fill="none" stroke="#bcc7b4" stroke-width="7" opacity=".7" />
+          <g transform="translate(170 330) rotate(12)" fill="#4f6a35"><path d={frond} /><path d={frond} transform="scale(1 -.7)" /></g>
+          <g transform="translate(452 262) rotate(165) scale(.8)" fill="#6b5a2c"><path d={frond} /><path d={frond} transform="scale(1 -.7)" /></g>
+          {leaves.map(([x, y, r], i) => <path d="M-11 0q11-11 22 0-11 11-22 0z" transform={`translate(${x} ${y}) rotate(${r})`} fill={i % 2 ? '#8a5a2c' : '#5d6b28'} />)}
+        </g>
+      )}
+    </g>
+  )}
+</svg>

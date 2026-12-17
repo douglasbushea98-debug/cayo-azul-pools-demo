@@ -1,0 +1,63 @@
+---
+import { business, content, type Lang } from '../i18n/content';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+const { lang, home = true } = Astro.props as { lang: Lang; home?: boolean };
+const t = content[lang];
+const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = lang === 'en' ? root : root + 'es/';
+// On the home pages plain hashes are enough; elsewhere link back to the home page.
+const to = (hash: string) => (home ? hash : base + hash);
+const langs = [
+  { code: 'en', short: 'EN', name: 'English', href: root },
+  { code: 'es', short: 'ES', name: 'Español', href: root + 'es/' },
+];
+---
+<aside class="bg-d7 px-4 py-1.5 text-center text-sm text-white" aria-label="Demo">{t.demoBar}</aside>
+<header class="sticky top-0 z-40 border-b-2 border-ink bg-sand">
+  <div class="wrap flex h-16 items-center gap-2 sm:gap-4">
+    <a href={base} aria-label={t.homeLabel} class="mr-auto flex items-center gap-2.5">
+      <Logo />
+      <span class="font-display text-xl leading-none whitespace-nowrap max-[359px]:sr-only">Cayo Azul</span>
+    </a>
+    <nav aria-label={t.nav.label} class="hidden lg:block">
+      <ul class="flex gap-1">
+        {t.nav.items.map((i) => (
+          <li><a href={to(i.href)} class="block rounded px-3 py-2 font-semibold decoration-coral decoration-3 underline-offset-8 hover:underline">{i.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <nav aria-label={t.langLabel}>
+      <ul class="flex overflow-hidden rounded-md border-2 border-ink text-sm font-bold">
+        {langs.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              lang={l.code}
+              hreflang={l.code}
+              aria-label={`${l.short}, ${l.name}`}
+              aria-current={l.code === lang ? 'true' : undefined}
+              class:list={['grid h-10 w-10 place-items-center -outline-offset-4', l.code === lang ? 'deep bg-ink text-white' : 'hover:bg-aqua']}
+            >{l.short}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a href={business.phoneHref} aria-label={t.call} class="btn btn-coral min-h-11 px-3 py-2 whitespace-nowrap">
+      <Icon name="phone" class="size-5" />
+      <span class="hidden sm:inline">{business.phoneDisplay}</span>
+    </a>
+    <details class="relative lg:hidden" data-menu>
+      <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-md border-2 border-ink" aria-label={t.nav.menu}>
+        <svg viewBox="0 0 24 24" class="size-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
+      </summary>
+      <nav aria-label={t.nav.menu} class="absolute right-0 top-[calc(100%+0.75rem)] w-56 rounded-md border-2 border-ink bg-sand p-2">
+        <ul>
+          {t.nav.items.map((i) => (
+            <li><a href={to(i.href)} class="block rounded px-4 py-3 text-lg font-semibold hover:bg-aqua">{i.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

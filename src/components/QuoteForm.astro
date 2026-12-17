@@ -1,0 +1,50 @@
+---
+import { areas, content, type Lang } from '../i18n/content';
+const { lang } = Astro.props as { lang: Lang };
+const t = content[lang];
+const q = t.quote;
+---
+<!-- DEMO: no action URL and no network call. src/scripts/site.ts cancels the submit event. -->
+<form data-demo-form data-thanks={q.thanks} data-result-text={q.result} class="shallow rounded-md bg-sand p-5 text-ink outline-2 -outline-offset-8 outline-grout sm:p-9">
+  <p class="mb-6 rounded-sm border-2 border-ink bg-sun px-4 py-2.5 font-bold">{q.notice}</p>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label for="q-name" class="mb-1.5 block font-bold">{q.name}</label>
+      <input id="q-name" name="name" type="text" autocomplete="name" maxlength="80" required class="field" />
+    </div>
+    <div>
+      <label for="q-phone" class="mb-1.5 block font-bold">{q.phone}</label>
+      <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required class="field" />
+    </div>
+    <div>
+      <label for="q-email" class="mb-1.5 block font-bold">{q.email}</label>
+      <input id="q-email" name="email" type="email" autocomplete="email" maxlength="120" required class="field" />
+    </div>
+    <div>
+      <label for="q-area" class="mb-1.5 block font-bold">{q.area}</label>
+      <select id="q-area" name="neighborhood" required class="field">
+        <option value="">{q.areaPick}</option>
+        {areas.map((a) => <option>{a.name}</option>)}
+        <option value="other">{q.areaOther}</option>
+      </select>
+    </div>
+    <div>
+      <label for="q-service" class="mb-1.5 block font-bold">{q.service}</label>
+      <select id="q-service" name="service" required class="field">
+        <option value="">{q.servicePick}</option>
+        {t.services.items.map((s) => <option value={s.icon}>{s.name}</option>)}
+        <option value="unsure">{q.serviceUnsure}</option>
+      </select>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="q-message" class="mb-1.5 block font-bold">{q.message} <span class="font-normal">{q.optional}</span></label>
+      <textarea id="q-message" name="message" rows="4" maxlength="1000" aria-describedby="q-hint" class="field"></textarea>
+      <p id="q-hint" class="mt-1.5 text-sm">{q.messageHint}</p>
+    </div>
+  </div>
+  <button type="submit" disabled class="btn btn-coral mt-6 w-full text-lg sm:w-auto">{q.submit}</button>
+  <noscript><p class="mt-4 font-semibold">{q.noscript}</p></noscript>
+  <div role="status">
+    <p data-result hidden class="mt-5 rounded-sm bg-ink px-4 py-3 font-semibold wrap-anywhere text-white"></p>
+  </div>
+</form>

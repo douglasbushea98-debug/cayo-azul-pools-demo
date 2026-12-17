@@ -1,0 +1,73 @@
+---
+const { label } = Astro.props as { label: string };
+const frond = 'M0 0C28-44 92-56 142 6 104-22 46-22 0 0z';
+const fronds = [[-8, 1], [-42, 0.9], [-78, 0.75], [28, 0.95]];
+const palms = [
+  { x: 820, y: 392, s: 0.78, trunk: 'M820 392c-12 70-8 140 8 210h18c-18-80-22-146-14-208z' },
+  { x: 1392, y: 232, s: 1.15, trunk: 'M1392 232c20 120 6 250-22 370h26c26-124 34-250 14-368z' },
+];
+---
+<svg viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMax slice" class="block h-full w-full" role="img" aria-label={label}>
+  <defs>
+    <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0da" /><stop offset="1" stop-color="#1fb5b9" /></linearGradient>
+    <pattern id="hbreeze" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="translate(806 464)">
+      <rect width="34" height="34" fill="#fffaf0" /><circle cx="17" cy="17" r="11.5" fill="#f2a48f" /><path d="M17 5.500v23M5.5 17h23" stroke="#fffaf0" stroke-width="4" />
+    </pattern>
+    <pattern id="htile" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="translate(0 626)">
+      <rect width="24" height="24" fill="#e9fbf8" /><rect x="1.5" y="1.5" width="21" height="21" fill="#0b8d98" /><path d="M12 4l8 8-8 8-8-8z" fill="#55cdcb" />
+    </pattern>
+  </defs>
+
+  <!-- sun with deco rings -->
+  <g fill="none" stroke="#ff7a63" stroke-width="3"><circle cx="1060" cy="330" r="236" opacity=".55" /><circle cx="1060" cy="330" r="256" opacity=".35" /><circle cx="1060" cy="330" r="276" opacity=".2" /></g>
+  <circle cx="1060" cy="330" r="216" fill="#ff8a70" />
+
+  <!-- hedge -->
+  <path d="M0 602v-22q40-30 80 0 40-30 80 0 40-30 80 0 40-30 80 0 40-30 80 0 40-30 80 0 40-30 80 0 40-30 80 0 40-30 80 0 40-30 80 0 5-4 10-6v28z" fill="#17756d" />
+
+  <!-- house -->
+  <g>
+    <rect x="1010" y="300" width="310" height="302" fill="#fffaf0" />
+    <path d="M1010 602V360a60 60 0 0 0-60 60v182z" fill="#f3e2c6" />
+    <path d="M990 286h350v16H990z" fill="#04343d" />
+    <path d="M1040 286v-58h18v58zM1066 286v-82h18v82zM1092 286v-58h18v58z" fill="#fffaf0" />
+    <path d="M1066 204h18v82h-18z" fill="#2cc4c4" />
+    <g fill="#2cc4c4"><rect x="1010" y="318" width="310" height="5" /><rect x="1010" y="329" width="310" height="5" /><rect x="1010" y="340" width="310" height="5" /></g>
+    <rect x="1130" y="366" width="160" height="58" fill="#0a5f69" /><path d="M1183 366v58M1237 366v58" stroke="#fffaf0" stroke-width="5" /><path d="M1120 356h180v10h-180z" fill="#ff7a63" />
+    <circle cx="1070" cy="395" r="25" fill="#0a5f69" stroke="#ff7a63" stroke-width="7" />
+    <rect x="804" y="462" width="206" height="140" fill="url(#hbreeze)" />
+    <path d="M776 440h590l-16 22H776z" fill="#04343d" /><path d="M776 434h590v8H776z" fill="#ff7a63" />
+    <rect x="1130" y="486" width="176" height="116" fill="#0a5f69" /><path d="M1188 486v116M1247 486v116" stroke="#fffaf0" stroke-width="5" /><path d="m1140 590 34-92M1200 590l34-92" stroke="#7fe0da" stroke-width="4" opacity=".5" />
+    <rect x="1042" y="486" width="58" height="116" fill="#ff7a63" /><circle cx="1071" cy="516" r="13" fill="#ffc861" /><circle cx="1090" cy="550" r="3.5" fill="#04343d" />
+  </g>
+
+  <!-- palms -->
+  {palms.map((p) => (
+    <g>
+      <path d={p.trunk} fill="#8a5a3c" />
+      <g transform={`translate(${p.x + 8} ${p.y}) scale(${p.s})`} fill="#0f5f5a">
+        {fronds.map(([r, s]) => <path d={frond} transform={`rotate(${r}) scale(${s})`} />)}
+        {fronds.map(([r, s]) => <path d={frond} transform={`scale(-1 1) rotate(${r}) scale(${s})`} fill="#17756d" />)}
+        <circle cx="-5" cy="8" r="8" fill="#c8743f" /><circle cx="8" cy="10" r="8" fill="#c8743f" />
+      </g>
+    </g>
+  ))}
+
+  <!-- deck, tile band, water -->
+  <rect y="600" width="1440" height="18" fill="#fbefdb" /><rect y="616" width="1440" height="10" fill="#e6cfa8" />
+  <rect y="626" width="1440" height="24" fill="url(#htile)" />
+  <rect y="650" width="1440" height="150" fill="url(#hw)" />
+  <path d="M900 650h330l-60 50h-210zM980 712h160l-30 24h-100z" fill="#ffe3bd" opacity=".5" />
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+    <g class="drift" opacity=".75"><path d="M60 684q22-12 44 0t44 0 44 0M420 700q22-12 44 0t44 0M700 678q22-12 44 0t44 0 44 0M1120 694q22-12 44 0t44 0" /></g>
+    <g class="drift-slow" opacity=".5"><path d="M220 740q26-14 52 0t52 0M560 756q26-14 52 0t52 0 52 0M960 750q26-14 52 0t52 0M1270 762q26-14 52 0t52 0" /></g>
+  </g>
+  <!-- ladder -->
+  <g fill="none" stroke="#4f7f86" stroke-width="7" stroke-linecap="round"><path d="M1288 690v-92a16 16 0 0 1 32 0M1332 690v-92a16 16 0 0 1 32 0M1288 664h44" /></g>
+  <!-- float -->
+  <g class="bob">
+    <ellipse cx="880" cy="722" rx="66" ry="20" fill="#067681" opacity=".35" />
+    <ellipse cx="880" cy="708" rx="56" ry="19" fill="none" stroke="#fff" stroke-width="20" />
+    <ellipse cx="880" cy="708" rx="56" ry="19" fill="none" stroke="#ff7a63" stroke-width="20" stroke-dasharray="32 32" />
+  </g>
+</svg>

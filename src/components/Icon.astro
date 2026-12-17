@@ -1,0 +1,18 @@
+---
+// Decorative line icons, drawn for this demo. Two tones: currentColor + accent.
+const { name, class: cls = 'size-12' } = Astro.props as { name: string; class?: string };
+---
+<svg viewBox="0 0 48 48" class={cls} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {name === 'clean' && (<><path d="M40 5 22 27" /><path d="M10 22h18l-3 14a6 6 0 0 1-12 0z" fill="#55cdcb" /><path d="M12 29h14M19 23v18" stroke-width="1.5" /><path d="M30 43q4-4 8 0t8 0" /></>)}
+  {name === 'chem' && (<><path d="M18 5h12M20 5v13L9 37a4 4 0 0 0 3.5 6h23a4 4 0 0 0 3.5-6L28 18V5" /><path d="M14 31q5-4 10 0t10 0l4 8a3 3 0 0 1-2.5 4h-23a3 3 0 0 1-2.5-4z" fill="#55cdcb" stroke="none" /><circle cx="21" cy="37" r="1.5" fill="currentColor" stroke="none" /><circle cx="28" cy="35" r="2" fill="currentColor" stroke="none" /></>)}
+  {name === 'recover' && (<><path d="M24 4c8 10 14 17 14 25a14 14 0 0 1-28 0C10 21 16 14 24 4z" /><path d="M24 4c8 10 14 17 14 25a14 14 0 0 1-14 14z" fill="#55cdcb" /><path d="M24 4v39" /><circle cx="17" cy="27" r="1.8" fill="#5d7a2b" stroke="none" /><circle cx="19" cy="34" r="1.8" fill="#5d7a2b" stroke="none" /></>)}
+  {name === 'repair' && (<><path d="M31 6a10 10 0 0 0-11 13L6 33a5 5 0 0 0 8 8l14-14a10 10 0 0 0 13-11l-6 6-7-2-2-7z" fill="#55cdcb" /><circle cx="10.5" cy="37" r="1" /></>)}
+  {name === 'pump' && (<><rect x="5" y="16" width="20" height="18" rx="3" fill="#55cdcb" /><path d="M10 16v18M15 16v18M20 16v18" stroke-width="1.5" /><circle cx="33" cy="25" r="8" /><path d="M33 17V7h9M41 25h4M8 40h32M12 34v6M33 33v7" /><circle cx="33" cy="25" r="2" fill="currentColor" /></>)}
+  {name === 'leak' && (<><circle cx="20" cy="20" r="14" /><path d="m31 31 12 12" stroke-width="4" /><path d="M20 11c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#55cdcb" /></>)}
+  {name === 'shield' && (<><path d="M24 4 8 10v12c0 11 7 18 16 22 9-4 16-11 16-22V10z" /><path d="m16 23 6 6 11-12" /></>)}
+  {name === 'calendar' && (<><rect x="6" y="9" width="36" height="33" rx="3" /><path d="M6 18h36M15 4v9M33 4v9" /><rect x="13" y="24" width="8" height="8" fill="currentColor" /></>)}
+  {name === 'camera' && (<><path d="M6 15h9l4-6h10l4 6h9v25H6z" /><circle cx="24" cy="27" r="7" /></>)}
+  {name === 'speech' && (<><path d="M4 7h26v18H17l-7 6v-6H4z" /><path d="M35 16h9v18h-6v6l-7-6H20v-4" /></>)}
+  {name === 'open' && (<><path d="M10 4h20l8 8v32H10z" /><path d="m18 20 12 12M30 20 18 32" /></>)}
+  {name === 'phone' && (<path d="M14 5 7 9c-2 16 16 34 32 32l4-7-10-7-5 4c-5-3-8-6-11-11l4-5z" fill="currentColor" />)}
+</svg>

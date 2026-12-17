@@ -1,0 +1,7 @@
+---
+// Pool depth marker tile. Decorative: the page gets deeper as you scroll.
+const { n, unit } = Astro.props as { n: number; unit: string };
+---
+<div class="mb-5 inline-flex items-baseline gap-1.5 rounded-sm bg-white px-3 py-1.5 font-display text-ink outline-2 -outline-offset-4 outline-d3" aria-hidden="true">
+  <span class="text-3xl leading-none">{n}</span><span class="text-sm">{unit}</span>
+</div>

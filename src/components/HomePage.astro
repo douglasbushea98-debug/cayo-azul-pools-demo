@@ -1,0 +1,283 @@
+---
+import { areas, business, content, type Lang } from '../i18n/content';
+import Layout from '../layouts/Layout.astro';
+import AreaMap from './AreaMap.astro';
+import Compare from './Compare.astro';
+import Depth from './Depth.astro';
+import HeroScene from './HeroScene.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import PoolScene from './PoolScene.astro';
+import QuoteForm from './QuoteForm.astro';
+import Wave from './Wave.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = content[lang];
+const unit = t.depthUnit;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const pageUrl = new URL(base + (lang === 'en' ? '' : 'es/'), Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+  name: business.name,
+  description: t.jsonLdDescription,
+  url: pageUrl,
+  image: new URL(base + 'og.png', Astro.site).href,
+  telephone: business.phoneE164,
+  email: business.email,
+  priceRange: '$129–$219',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.street,
+    addressLocality: business.city,
+    addressRegion: business.region,
+    postalCode: business.zip,
+    addressCountry: 'US',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '07:00',
+    closes: '18:00',
+  },
+  areaServed: areas.map((a) => ({ '@type': 'Place', name: `${a.name}, FL` })),
+  availableLanguage: ['en', 'es'],
+};
+const h2 = 'text-4xl leading-[1.05] sm:text-5xl';
+const pad = 'py-16 sm:py-24';
+---
+<Layout lang={lang} title={t.meta.title} description={t.meta.description} skip={t.skip} home={{ ogLocale: t.meta.ogLocale, ogAlt: t.meta.ogAlt, jsonLd }}>
+  <main id="main" tabindex="-1" class="outline-none">
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-linear-to-b from-[#ffc9a9] to-[#ffe6c9] xl:min-h-[max(46rem,48vw)]">
+      <div class="wrap relative z-10 pt-10 pb-6 sm:pt-14">
+        <h1 class="max-w-[11ch] text-[clamp(3rem,13vw,4.5rem)] leading-[0.98] lg:text-[5.25rem]">{t.hero.title}</h1>
+        <p class="mt-5 max-w-md text-lg leading-relaxed font-medium sm:text-xl">{t.hero.sub}</p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href={business.phoneHref} class="btn btn-ink text-lg"><Icon name="phone" class="size-5" />{t.call}</a>
+          <a href="#quote" class="btn btn-coral text-lg">{t.quoteCta}</a>
+        </div>
+        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
+          {t.hero.facts.map((f) => <li>{f}</li>)}
+        </ul>
+      </div>
+      <div class="h-72 sm:aspect-[1440/770] sm:h-auto lg:-mt-40 xl:absolute xl:inset-0 xl:mt-0 xl:aspect-auto xl:h-full"><HeroScene label={t.hero.art} /></div>
+    </section>
+
+    <!-- Services: the pool deck -->
+    <section id="services" class={`bg-sand ${pad}`}>
+      <div class="wrap">
+        <div class="max-w-2xl">
+          <h2 class={h2}>{t.services.title}</h2>
+          <p class="mt-4 text-lg">{t.services.intro}</p>
+        </div>
+        <ul class="mt-10 grid gap-1.5 bg-grout p-1.5 sm:grid-cols-2 lg:grid-cols-3">
+          {t.services.items.map((s) => (
+            <li class="bg-[#fffaf0] p-6 sm:p-7">
+              <Icon name={s.icon} class="size-14" />
+              <h3 class="mt-5 text-xl font-bold">{s.name}</h3>
+              <p class="mt-2">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <Wave class="bg-sand text-d1" />
+
+    <!-- Areas -->
+    <section id="areas" class={`bg-d1 ${pad}`}>
+      <div class="wrap grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <Depth n={1} unit={unit} />
+          <h2 class={h2}>{t.areas.title}</h2>
+          <p class="mt-4 max-w-lg text-lg">{t.areas.intro}</p>
+          <ul class="mt-8 flex flex-wrap gap-2.5">
+            {areas.map((a) => <li class="rounded-sm border-2 border-ink bg-white px-3.5 py-2 font-bold">{a.name}</li>)}
+          </ul>
+          <p class="mt-8 text-lg">{t.areas.outside} <a href={business.phoneHref} class="font-bold whitespace-nowrap underline decoration-coral decoration-3 underline-offset-4">{business.phoneDisplay}</a></p>
+        </div>
+        <div>
+          <AreaMap label={t.areas.map} />
+          <p class="mt-3 text-center text-sm">{t.areas.mapNote}</p>
+        </div>
+      </div>
+    </section>
+    <Wave class="bg-d1 text-d2" />
+
+    <!-- Why us -->
+    <section id="why" class={`bg-d2 ${pad}`}>
+      <div class="wrap grid items-center gap-12 lg:grid-cols-[1fr_22rem] lg:gap-20">
+        <div>
+          <Depth n={3} unit={unit} />
+          <h2 class={h2}>{t.why.title}</h2>
+          <p class="mt-4 max-w-xl text-lg">{t.why.intro}</p>
+          <ul class="mt-8 divide-y-2 divide-ink/20 border-y-2 border-ink/20">
+            {t.why.items.map((w) => (
+              <li class="flex items-start gap-5 py-5">
+                <Icon name={w.icon} class="size-10 shrink-0" />
+                <div>
+                  <h3 class="text-xl font-bold">{w.name}</h3>
+                  <p class="mt-0.5">{w.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="mx-auto w-full max-w-sm rounded-[2rem] bg-ink p-3 lg:rotate-2">
+          <div class="overflow-hidden rounded-[1.4rem] bg-white">
+            <div class="flex items-center justify-between gap-3 px-5 py-4">
+              <h3 class="font-display text-xl">{t.why.report.title}</h3>
+              <span class="rounded-sm bg-sun px-2 py-0.5 text-sm font-bold">{t.why.report.tag}</span>
+            </div>
+            <div role="img" aria-label={t.why.report.art} class="aspect-3/2"><PoolScene kind="algae" clean /></div>
+            <dl class="px-5 pt-3">
+              {t.why.report.rows.map((r) => (
+                <div class="flex justify-between border-b border-ink/15 py-2.5"><dt>{r.k}</dt><dd class="font-bold tabular-nums">{r.v}</dd></div>
+              ))}
+            </dl>
+            <p class="px-5 pt-4 pb-6"><strong>{t.why.report.noteLabel}:</strong> {t.why.report.note}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <Wave class="bg-d2 text-d3" />
+
+    <!-- Before / after -->
+    <section id="results" class={`bg-d3 ${pad}`}>
+      <div class="wrap">
+        <Depth n={4} unit={unit} />
+        <h2 class={h2}>{t.gallery.title}</h2>
+        <p class="mt-4 text-lg">{t.gallery.intro} {t.gallery.hint}</p>
+        <div class="mt-10 grid gap-x-8 gap-y-12 lg:grid-cols-2">
+          {t.gallery.items.map((item, i) => (
+            <div class:list={[i === 0 && 'lg:col-span-2']}><Compare g={t.gallery} item={item} wide={i === 0} /></div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Wave class="bg-d3 text-d4" />
+
+    <!-- Reviews -->
+    <section id="reviews" class={`deep bg-d4 text-white ${pad}`}>
+      <div class="wrap">
+        <Depth n={5} unit={unit} />
+        <h2 class={h2}>{t.reviews.title}</h2>
+        <p class="mt-4 max-w-2xl text-lg">{t.reviews.note}</p>
+        <ul class="mt-10 grid gap-x-14 gap-y-10 md:grid-cols-2">
+          {t.reviews.items.map((r) => (
+            <li>
+              <figure class="flex h-full flex-col border-t-2 border-white/40 pt-6">
+                <blockquote class="text-xl leading-snug font-medium sm:text-2xl">“{r.quote}”</blockquote>
+                <figcaption class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <span><strong>{r.name}</strong>, {r.place}</span>
+                  <span class="rounded-sm bg-sun px-2 py-0.5 text-sm font-bold text-ink">{t.reviews.tag}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <Wave class="bg-d4 text-d5" />
+
+    <!-- Pricing -->
+    <section id="pricing" class={`deep bg-d5 text-white ${pad}`}>
+      <div class="wrap">
+        <Depth n={6} unit={unit} />
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <h2 class={h2}>{t.pricing.title}</h2>
+          <span class="rounded-sm bg-sun px-3 py-1 font-bold text-ink">{t.pricing.sample}</span>
+        </div>
+        <p class="mt-4 text-lg">{t.pricing.intro}</p>
+        <ul class="mt-12 grid items-stretch gap-8 lg:grid-cols-3 lg:gap-6">
+          {t.pricing.plans.map((p) => (
+            <li class:list={['shallow flex flex-col rounded-md p-7 text-ink', p.popular ? 'bg-sun lg:-my-4 lg:py-11' : 'bg-sand']}>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-2xl">{p.name}</h3>
+                {p.popular && <span class="rounded-sm bg-ink px-2.5 py-1 text-sm font-bold text-white">{t.pricing.popular}</span>}
+              </div>
+              <p class="mt-4"><span class="font-display text-6xl">${p.price}</span><span class="text-xl font-semibold">{t.pricing.per}</span></p>
+              <p class="mt-2 font-semibold">{p.cadence}</p>
+              <ul class="mt-5 mb-8 space-y-2.5 border-t-2 border-ink/20 pt-5">
+                {p.features.map((f) => (
+                  <li class="flex gap-3">
+                    <svg viewBox="0 0 24 24" class="mt-0.5 size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 13 5 5L20 6" /></svg>{f}
+                  </li>
+                ))}
+              </ul>
+              <a href="#quote" class:list={['btn mt-auto', p.popular ? 'btn-ink' : 'btn-coral']}>{t.pricing.cta.replace('{plan}', p.name)}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <Wave class="bg-d5 text-d6" />
+
+    <!-- FAQ -->
+    <section id="faq" class={`deep bg-d6 text-white ${pad}`}>
+      <div class="wrap grid gap-10 lg:grid-cols-[20rem_1fr] lg:gap-16">
+        <div>
+          <Depth n={8} unit={unit} />
+          <h2 class={h2}>{t.faq.title}</h2>
+          <p class="mt-4 text-lg">{t.faq.intro}</p>
+        </div>
+        <div class="divide-y-2 divide-white/25 border-y-2 border-white/25">
+          {t.faq.items.map((f) => (
+            <details>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-bold sm:text-xl">
+                {f.q}
+                <svg viewBox="0 0 24 24" class="faq-mark size-6 shrink-0 text-coral transition-transform" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+              </summary>
+              <p class="max-w-2xl pb-6 text-lg">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Wave class="bg-d6 text-d7" />
+
+    <!-- Quote -->
+    <section id="quote" class={`deep bg-d7 text-white ${pad}`}>
+      <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+        <div>
+          <Depth n={9} unit={unit} />
+          <h2 class={h2}>{t.quote.title}</h2>
+          <p class="mt-4 text-lg">{t.quote.intro}</p>
+          <p class="mt-8 text-lg font-semibold">{t.quote.orCall}</p>
+          <a href={business.phoneHref} class="font-display text-3xl text-sun underline-offset-8 hover:underline">{business.phoneDisplay}</a>
+        </div>
+        <QuoteForm lang={lang} />
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: the pool floor -->
+  <footer class="deep bg-d8 text-white">
+    <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.6fr_1fr]">
+      <div>
+        <div class="flex items-center gap-3"><Logo /><span class="font-display text-xl">{business.name}</span></div>
+        <h2 class="sr-only">{t.footer.contact}</h2>
+        <address class="mt-5 space-y-1 not-italic">
+          <p><a class="inline-block py-1 font-bold underline underline-offset-4" href={business.phoneHref}>{business.phoneDisplay}</a></p>
+          <p><a class="inline-block py-1 underline underline-offset-4" href={`mailto:${business.email}`}>{business.email}</a></p>
+          <p>{business.street}<br />{business.city}, {business.region} {business.zip}</p>
+        </address>
+      </div>
+      <div>
+        <h2 class="text-lg">{t.footer.areas}</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-1.5">{areas.map((a) => <li>{a.name}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="text-lg">{t.footer.hours}</h2>
+        <p class="mt-4">{t.footer.hoursText}<br />{t.footer.closed}</p>
+      </div>
+    </div>
+    <div class="wrap pb-10">
+      <div class="flex flex-col gap-2 border-t border-white/25 pt-6 text-sm sm:flex-row sm:justify-between sm:gap-8">
+        <p>{t.footer.license}</p>
+        <p>{t.footer.credit}</p>
+      </div>
+    </div>
+  </footer>
+</Layout>

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.pem
+*.log
+.DS_Store
+Thumbs.db
+.dev.vars*
+.wrangler/
+*.key
+*.p12
+*service*account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
